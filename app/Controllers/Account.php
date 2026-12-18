@@ -87,7 +87,7 @@ class Account extends BaseController
         try {
             $sent = (new LegacySmsGateway())->send(
                 $mobile,
-                "grabgreatdeals.com.au registration OTP: {$otp}",
+                "grabgreatdeals.com registration OTP: {$otp}",
             );
         } catch (RuntimeException $exception) {
             log_message('error', 'Registration OTP could not be sent: {message}', [
@@ -218,7 +218,7 @@ class Account extends BaseController
         }
 
         $otp = (string) random_int(100000, 999999);
-        if (! $this->sendOtp($mobile, "grabgreatdeals.com.au registration OTP: {$otp}")) {
+        if (! $this->sendOtp($mobile, "grabgreatdeals.com registration OTP: {$otp}")) {
             return $this->response->setStatusCode(502)->setJSON([
                 'error' => 'Unable to send the verification code. Please try again.',
             ]);
@@ -547,7 +547,7 @@ class Account extends BaseController
             'to'       => $emailAddress,
         ]);
         $email = service('email');
-        $email->setFrom('sales@grabgreatdeals.com.au', 'sales@grabgreatdeals.com.au');
+        $email->setFrom('sales@grabgreatdeals.com', 'sales@grabgreatdeals.com');
         $email->setTo($emailAddress);
         $email->setSubject($subject);
         $email->setMessage($message);

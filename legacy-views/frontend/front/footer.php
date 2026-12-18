@@ -65,7 +65,7 @@
             <div class="footer-content">
                <div class="email">
                   <i class="fa fa-envelope"></i>
-                  <p><a href="mailto:support@grabgreatdeals.com.au">support@grabgreatdeals.com.au</a>
+                  <p><a href="mailto:support@grabgreatdeals.com">support@grabgreatdeals.com</a>
                   </p>
                </div>
                <div class="phone">
@@ -125,7 +125,7 @@
    <div class="footer-coppyright">
       <div class="container">
          <div class="row">
-            <div class="col-sm-6 col-xs-12 coppyright"> Copyright&nbsp; &copy;&nbsp;<a href="<?php echo base_url(); ?>">grabgreatdeals.com.au&nbsp;</a>&nbsp;&nbsp;All rights reserved.
+            <div class="col-sm-6 col-xs-12 coppyright"> Copyright&nbsp; &copy;&nbsp;<a href="<?php echo base_url(); ?>">grabgreatdeals.com&nbsp;</a>&nbsp;&nbsp;All rights reserved.
             </div>
          </div>
       </div>

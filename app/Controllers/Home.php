@@ -276,6 +276,7 @@ class Home extends BaseController
         $data          = [
             'page'                    => 'product-details',
             'product_info'            => $productInfo,
+            'product_reels'           => $products->getProductReels((int) $productInfo->pro_id),
             'gethotdealsfetch'        => $products->getRelatedProducts($categoryIds, $productInfo->pro_id),
             'gethotdealsfetchupsell'  => $products->get_hot_deals(),
         ];

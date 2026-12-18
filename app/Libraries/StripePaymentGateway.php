@@ -7,6 +7,24 @@ use RuntimeException;
 
 final class StripePaymentGateway
 {
+    public static function isConfigured(): bool
+    {
+        return self::hasMatchingKeys(
+            (string) env('stripe.publishableKey', ''),
+            (string) env('stripe.secretKey', ''),
+            ENVIRONMENT,
+        );
+    }
+
+    public static function hasMatchingKeys(string $publishableKey, string $secretKey, string $environment): bool
+    {
+        $publishablePrefix = $environment === 'production' ? 'pk_live_' : 'pk_test_';
+        $secretPrefix = $environment === 'production' ? 'sk_live_' : 'sk_test_';
+
+        return str_starts_with(trim($publishableKey), $publishablePrefix)
+            && str_starts_with(trim($secretKey), $secretPrefix);
+    }
+
     /**
      * @param array<string, scalar|array> $parameters
      * @return array<string, mixed>
@@ -43,8 +61,8 @@ final class StripePaymentGateway
         ?string $idempotencyKey = null,
     ): array {
         $secretKey = trim((string) env('stripe.secretKey', ''));
-        if (! str_starts_with($secretKey, 'sk_')) {
-            throw new RuntimeException('Stripe secret key is not configured.');
+        if (! self::isConfigured()) {
+            throw new RuntimeException('Stripe keys are not configured for this environment.');
         }
 
         try {

@@ -505,6 +505,9 @@ box-shadow: 0px 10px 13px -7px #ffffff, 10px 14px 25px 6px rgba(0,0,0,0.05);">
                      <div class="product-tab-inner">
                         <ul id="product-detail-tab" class="nav nav-tabs product-tabs">
                            <li class="active"> <a href="#description" data-toggle="tab">Description </a> </li>
+                           <?php if (! empty($product_reels)) { ?>
+                           <li> <a href="#product-reels" data-toggle="tab">Reels (<?php echo count($product_reels); ?>)</a> </li>
+                           <?php } ?>
                            <li> <a href="#reviews" data-toggle="tab">Reviews</a> </li>
                            <!-- <li> <a href="#custom_tabs" data-toggle="tab">Custom Tab</a> </li> -->
                         </ul>
@@ -514,6 +517,14 @@ box-shadow: 0px 10px 13px -7px #ffffff, 10px 14px 25px 6px rgba(0,0,0,0.05);">
                                  <?php echo legacy_localize_content_urls($product_info->pro_desc); ?>
                               </div>
                            </div>
+                           <?php if (! empty($product_reels)) { ?>
+                           <div id="product-reels" class="tab-pane fade">
+                              <?php $this->load->view('front/product_reels_gallery', [
+                                 'product_info' => $product_info,
+                                 'product_reels' => $product_reels,
+                              ]); ?>
+                           </div>
+                           <?php } ?>
                            <div id="reviews" class="tab-pane fade">
                               <div class="col-sm-5 col-lg-5 col-md-5">
                                  <div class="reviews-content-left" id="refreshdivafterajax">

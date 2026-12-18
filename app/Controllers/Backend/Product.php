@@ -25,6 +25,9 @@ class Product extends AdminBaseController
         'video/x-ms-wmv',
         'application/octet-stream',
     ];
+    private const PRODUCT_REEL_EXTENSIONS = ['mp4', 'webm'];
+    private const PRODUCT_REEL_MIME_TYPES = ['video/mp4', 'video/webm'];
+    private const PRODUCT_REEL_MAX_SIZE = 200 * 1024 * 1024;
 
     public function add_product_form(): string
     {
@@ -149,7 +152,7 @@ class Product extends AdminBaseController
             throw $exception;
         }
 
-        return redirect()->to(base_url($existingProduct === null ? 'product-preview?pro_id=' . $productId : 'edit-product?pro_id=' . $productId));
+        return redirect()->to(admin_url($existingProduct === null ? 'product-preview?pro_id=' . $productId : 'edit-product?pro_id=' . $productId));
     }
 
     /**
@@ -376,8 +379,13 @@ class Product extends AdminBaseController
         if ($product === null) {
             return $this->response->setStatusCode(404)->setBody('Product not found.');
         }
+        $reels = $model->productReels((int) $productId);
         $model->deleteProduct((int) $productId);
         $this->removeProductImages($this->productImageNames($product));
+        $this->removeProductReelFiles(array_map(
+            static fn (object $reel): string => (string) $reel->video_name,
+            $reels,
+        ));
         service('session')->setFlashdata('flsh_msg', 'Product Deleted Successfully');
 
         return redirect()->to(admin_url('product-list'));
@@ -396,8 +404,13 @@ class Product extends AdminBaseController
             if ($product === null) {
                 continue;
             }
+            $reels = $model->productReels($productId);
             $model->deleteProduct($productId);
             $this->removeProductImages($this->productImageNames($product));
+            $this->removeProductReelFiles(array_map(
+                static fn (object $reel): string => (string) $reel->video_name,
+                $reels,
+            ));
         }
 
         service('session')->setFlashdata('flsh_msg', 'Product Deleted Successfully');
@@ -573,6 +586,128 @@ class Product extends AdminBaseController
     public function add_product_video_form(): string
     {
         return $this->renderAdminPage('add_product_video_page');
+    }
+
+    public function product_reels(string $productId): ResponseInterface|string
+    {
+        $roleResponse = $this->requireVideoRole();
+        if ($roleResponse !== null) {
+            return $roleResponse;
+        }
+
+        if (! ctype_digit($productId) || (int) $productId < 1) {
+            return $this->response->setStatusCode(404)->setBody('Product not found.');
+        }
+
+        return $this->renderProductReels((int) $productId);
+    }
+
+    public function save_product_reels(string $productId): ResponseInterface|string
+    {
+        $roleResponse = $this->requireVideoRole();
+        if ($roleResponse !== null) {
+            return $roleResponse;
+        }
+
+        if (! ctype_digit($productId) || (int) $productId < 1) {
+            return $this->response->setStatusCode(404)->setBody('Product not found.');
+        }
+
+        $model = new BackendProductModel();
+        if ($model->product((int) $productId) === null) {
+            return $this->response->setStatusCode(404)->setBody('Product not found.');
+        }
+
+        $files = array_values(array_filter(
+            $this->request->getFileMultiple('reels') ?? [],
+            static fn ($file): bool => $file instanceof UploadedFile && $file->getError() !== UPLOAD_ERR_NO_FILE,
+        ));
+
+        if ($files === []) {
+            return $this->renderProductReels((int) $productId, 'Select one or more MP4 or WebM reels.');
+        }
+
+        foreach ($files as $file) {
+            if (
+                ! $file->isValid()
+                || $file->hasMoved()
+                || ! in_array(strtolower($file->getClientExtension()), self::PRODUCT_REEL_EXTENSIONS, true)
+                || ! in_array($file->getMimeType(), self::PRODUCT_REEL_MIME_TYPES, true)
+                || $file->getSize() > self::PRODUCT_REEL_MAX_SIZE
+            ) {
+                return $this->renderProductReels(
+                    (int) $productId,
+                    'Upload MP4 or WebM reels up to 200 MB each.',
+                );
+            }
+        }
+
+        $directory = FCPATH . 'video' . DIRECTORY_SEPARATOR . 'reels';
+        if (! is_dir($directory) && ! mkdir($directory, 0755, true) && ! is_dir($directory)) {
+            throw new RuntimeException('Unable to create the product reels directory.');
+        }
+
+        $storedFiles = [];
+        try {
+            foreach ($files as $file) {
+                $extension = strtolower($file->getClientExtension());
+                $fileName = 'reel-' . $productId . '-' . date('ymdHis') . '-' . bin2hex(random_bytes(6)) . '.' . $extension;
+                if (! $file->move($directory, $fileName)) {
+                    throw new RuntimeException('Unable to save a product reel.');
+                }
+                $storedFiles[] = $fileName;
+            }
+
+            $model->addProductReels((int) $productId, $storedFiles);
+        } catch (Throwable $exception) {
+            $this->removeProductReelFiles($storedFiles);
+            throw $exception;
+        }
+
+        service('session')->setFlashdata('flsh_msg', 'Product reels uploaded successfully.');
+
+        return redirect()->to(admin_url('product-reels/' . $productId));
+    }
+
+    public function delete_product_reel(string $reelId): ResponseInterface
+    {
+        $roleResponse = $this->requireVideoRole();
+        if ($roleResponse !== null) {
+            return $roleResponse;
+        }
+
+        if (! ctype_digit($reelId) || (int) $reelId < 1) {
+            return $this->response->setStatusCode(404)->setBody('Product reel not found.');
+        }
+
+        $model = new BackendProductModel();
+        $reel = $model->productReel((int) $reelId);
+        if ($reel === null) {
+            return $this->response->setStatusCode(404)->setBody('Product reel not found.');
+        }
+        if (! $model->deleteProductReel((int) $reelId)) {
+            throw new RuntimeException('Unable to delete the product reel.');
+        }
+
+        $this->removeProductReelFiles([(string) $reel->video_name]);
+        service('session')->setFlashdata('flsh_msg', 'Product reel deleted successfully.');
+
+        return redirect()->to(admin_url('product-reels/' . (int) $reel->product_id));
+    }
+
+    private function renderProductReels(int $productId, ?string $error = null): ResponseInterface|string
+    {
+        $model = new BackendProductModel();
+        $product = $model->product($productId);
+        if ($product === null) {
+            return $this->response->setStatusCode(404)->setBody('Product not found.');
+        }
+
+        return $this->renderAdminPage('product_reels', [
+            'product' => $product,
+            'reels' => $model->productReels($productId),
+            'form_data_error' => $error,
+        ]);
     }
 
     public function save_product_video(): ResponseInterface|string
@@ -762,6 +897,23 @@ class Product extends AdminBaseController
         $path = FCPATH . 'video' . DIRECTORY_SEPARATOR . $fileName;
         if (is_file($path) && ! unlink($path)) {
             log_message('warning', 'Unable to remove product video {path}.', ['path' => $fileName]);
+        }
+    }
+
+    /**
+     * @param list<string> $fileNames
+     */
+    private function removeProductReelFiles(array $fileNames): void
+    {
+        foreach ($fileNames as $fileName) {
+            if (preg_match('/\Areel-\d+-\d{12}-[a-f0-9]{12}\.(?:mp4|webm)\z/i', $fileName) !== 1) {
+                continue;
+            }
+
+            $path = FCPATH . 'video' . DIRECTORY_SEPARATOR . 'reels' . DIRECTORY_SEPARATOR . $fileName;
+            if (is_file($path) && ! unlink($path)) {
+                log_message('warning', 'Unable to remove product reel {path}.', ['path' => $fileName]);
+            }
         }
     }
 

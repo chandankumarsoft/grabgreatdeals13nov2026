@@ -27,7 +27,7 @@
                We may in our sole discretion, amend these Terms of Use at any time by posting modified Terms of Use. By continuing to use the Site following any such amendments, you agree to the Terms of Use, as amended.
                Contact us
                Mobile: +61 488 879 103
-               Email: support@grabgreatdeals.com.au
+               Email: support@grabgreatdeals.com
                Orders
             </p>
             <p style="text-align: justify;

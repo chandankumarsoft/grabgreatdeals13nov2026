@@ -149,4 +149,7 @@ $routes->group('admin', ['filter' => 'adminAuth'], static function ($routes): vo
     $routes->get('edit-product-video/(:segment)', 'Backend\Product::video_edit_product/$1');
     $routes->post('update-product-video', 'Backend\Product::update_product_video');
     $routes->post('video-list-delete/(:segment)', 'Backend\Product::video_delete/$1');
+    $routes->get('product-reels/(:segment)', 'Backend\Product::product_reels/$1');
+    $routes->post('product-reels/(:segment)', 'Backend\Product::save_product_reels/$1');
+    $routes->post('delete-product-reel/(:segment)', 'Backend\Product::delete_product_reel/$1');
 });

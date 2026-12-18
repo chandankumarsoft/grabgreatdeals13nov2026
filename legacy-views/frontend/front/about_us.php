@@ -65,7 +65,7 @@ In the International market, it is often seen that big countries like USA expand
 </ul>
  <p class="text-justify">GGD is very good at keeping up with their customers queries as they have also included a life chat option on every page of their website. Therefore, the customers need not go through lengthy processes like mailing or calling an executive every time they are in need of any assistance. The chat box also provides 10% promo code for new customers as soon as they enter their email address.</p>
  <p>Grab Great Deals helps the customer to find the best products available for them online with few clicks. For any additional feedback and assistance one can contact,<br><br>
-   Email: <a href="mailto:support@grabgreatdeals.com.au" style="color:blue;">support@grabgreatdeals.com.au</a><br>
+   Email: <a href="mailto:support@grabgreatdeals.com" style="color:blue;">support@grabgreatdeals.com</a><br>
 <br>   Contact Number: <a href="tel:+61 488 847 228" style="color:blue;">+61 488 847 228</a>  (Australian Number)/ <a href="tel:+1 334 345 3326" style="color:blue;">+1 334 345 3326</a> (USA Number)
  </p>
 

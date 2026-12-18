@@ -4,11 +4,11 @@
 			<table align="center" border="0" cellpadding="0" cellspacing="0" width="600" style="border: 1px solid #cccccc; border-collapse: collapse;">
 				<tr>
 					<td align="center" bgcolor="#70bbd9" style="padding: 40px 0 30px 0; color: #153643; font-size: 28px; font-weight: bold; font-family: Arial, sans-serif;">
-						<a href="https://www.grabgreatdeals.com.au/"><img src="https://www.grabgreatdeals.com.au/assets/front/images/logo/final-logo.png" alt="Creating Email Magic" width="300" height="62" style="display: block;" /></a>
+						<a href="https://www.grabgreatdeals.com/"><img src="https://www.grabgreatdeals.com/assets/front/images/logo/final-logo.png" alt="Creating Email Magic" width="300" height="62" style="display: block;" /></a>
 					</td>
 				</tr>
 				<tr><td style="color:blue;font-family: Arial, sans-serif;font-size: 24px;text-align: center;">
-					<a href="https://www.grabgreatdeals.com.au/" style="text-decoration:none;text-align:center;">grabgreatdeals.com.au</a>
+					<a href="https://www.grabgreatdeals.com/" style="text-decoration:none;text-align:center;">grabgreatdeals.com</a>
 				</td>
 			</tr>
 			<tr>
@@ -35,7 +35,7 @@
 						<tr>
 							<td style="color: #ffffff; font-family: Arial, sans-serif; font-size: 14px;" width="75%">
 								&reg; Someone, somewhere 2019<br/>
-								<a href="https://www.grabgreatdeals.com.au/" style="color: #ffffff;"><font color="#ffffff">Visit</font></a> to this newsletter instantly
+								<a href="https://www.grabgreatdeals.com/" style="color: #ffffff;"><font color="#ffffff">Visit</font></a> to this newsletter instantly
 							</td>
 							<td align="right" width="25%">
 								<table border="0" cellpadding="0" cellspacing="0">

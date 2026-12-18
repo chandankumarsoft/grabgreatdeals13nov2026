@@ -223,6 +223,65 @@ final class BackendProductModel
     }
 
     /**
+     * @return list<object>
+     */
+    public function productReels(int $productId): array
+    {
+        return $this->db()->table('tbl_product_reels')
+            ->where('product_id', $productId)
+            ->orderBy('product_reel_id', 'DESC')
+            ->get()
+            ->getResult();
+    }
+
+    public function productReel(int $reelId): ?object
+    {
+        $reel = $this->db()->table('tbl_product_reels')
+            ->where('product_reel_id', $reelId)
+            ->get()
+            ->getRow();
+
+        return $reel === null ? null : (object) $reel;
+    }
+
+    /**
+     * @param list<string> $videoNames
+     */
+    public function addProductReels(int $productId, array $videoNames): void
+    {
+        $database = $this->db();
+        $database->transBegin();
+
+        try {
+            foreach ($videoNames as $videoName) {
+                if (! $database->table('tbl_product_reels')->insert([
+                    'product_id' => $productId,
+                    'video_name' => $videoName,
+                    'created_at' => date('Y-m-d H:i:s'),
+                ])) {
+                    throw new RuntimeException('Unable to save product reels.');
+                }
+            }
+
+            $database->transCommit();
+
+            if (! $database->transStatus()) {
+                throw new RuntimeException('Unable to save product reels.');
+            }
+        } catch (\Throwable $exception) {
+            $database->transRollback();
+            throw $exception;
+        }
+    }
+
+    public function deleteProductReel(int $reelId): bool
+    {
+        return $this->db()->table('tbl_product_reels')
+            ->where('product_reel_id', $reelId)
+            ->delete();
+    }
+
+    /**
      * @param array<string, mixed> $product
      * @param list<int> $categoryIds
      * @param list<string> $shortDescriptions
@@ -331,6 +390,7 @@ final class BackendProductModel
         try {
             foreach ([
                 ['tbl_product_relation', 'product_id'],
+                ['tbl_product_reels', 'product_id'],
                 ['tbl_product_short_desc', 'pro_id'],
                 ['tbl_product_tags_relation', 'product_id'],
                 ['tbl_search_keyword_relation', 'product_id'],

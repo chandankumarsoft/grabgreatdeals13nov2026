@@ -33,7 +33,7 @@ class Checkout extends BaseController
         $session = service('session');
         $cart = new LegacyCartAdapter(new LegacySessionAdapter($session));
         $items = $cart->contents();
-        $customerEmail = trim((string) $session->get('cus_email'));
+        $customerEmail = trim((string) ($session->get('cus_email') ?: $session->get('account_email')));
         $requestToken = trim((string) $this->request->getPost('hidden_dublicacy'));
         $paymentType = trim((string) $this->request->getPost('payment_gateway_name'));
 
@@ -48,14 +48,7 @@ class Checkout extends BaseController
             ]);
         }
 
-        $stripePublishableKey = trim((string) env('stripe.publishableKey', ''));
-        $stripeSecretKey = trim((string) env('stripe.secretKey', ''));
-        $stripeKeysValid = ENVIRONMENT === 'production'
-            ? str_starts_with($stripePublishableKey, 'pk_live_')
-                && str_starts_with($stripeSecretKey, 'sk_live_')
-            : str_starts_with($stripePublishableKey, 'pk_')
-                && str_starts_with($stripeSecretKey, 'sk_');
-        if ($paymentType === 'stripe_gateway' && ! $stripeKeysValid) {
+        if ($paymentType === 'stripe_gateway' && ! StripePaymentGateway::isConfigured()) {
             return $this->response->setStatusCode(503)->setJSON([
                 'error' => 'Card payments are not configured. Please choose another payment method.',
             ]);
@@ -466,7 +459,7 @@ class Checkout extends BaseController
         ]);
         $message = $renderer->render('mailscripts/order_successfull');
         $email = service('email');
-        $email->setFrom('sales@grabgreatdeals.com.au', 'grabgreatdeals.com');
+        $email->setFrom('sales@grabgreatdeals.com', 'grabgreatdeals.com');
         $email->setTo($emailAddress);
         $email->setSubject('Order Successfully');
         $email->setMessage($message);

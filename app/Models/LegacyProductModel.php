@@ -109,6 +109,18 @@ final class LegacyProductModel
     /**
      * @return list<object>
      */
+    public function getProductReels(int $productId): array
+    {
+        return $this->database->table('tbl_product_reels')
+            ->where('product_id', $productId)
+            ->orderBy('product_reel_id', 'DESC')
+            ->get()
+            ->getResult();
+    }
+
+    /**
+     * @return list<object>
+     */
     public function getAttributeImagesForColor(int $productId, int $colorId): array
     {
         return $this->database->table('tbl_img_attr')

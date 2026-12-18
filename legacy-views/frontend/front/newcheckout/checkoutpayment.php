@@ -1,11 +1,5 @@
 <?php
-$stripePublishableKey = trim((string) env('stripe.publishableKey', ''));
-$stripeSecretKey = trim((string) env('stripe.secretKey', ''));
-$stripePaymentsEnabled = ENVIRONMENT === 'production'
-    ? str_starts_with($stripePublishableKey, 'pk_live_')
-        && str_starts_with($stripeSecretKey, 'sk_live_')
-    : str_starts_with($stripePublishableKey, 'pk_')
-        && str_starts_with($stripeSecretKey, 'sk_');
+$stripePaymentsEnabled = \App\Libraries\StripePaymentGateway::isConfigured();
 ?>
 <style type="text/css">
     .form-control{
@@ -400,7 +394,6 @@ $stripePaymentsEnabled = ENVIRONMENT === 'production'
                <p>Pay in cash when your order is delivered.</p>
                <button type="button" id="place-cod-order" class="stripebutton btn btn-lg" style="outline:none;color:#ffffff;">Place Order - Cash on Delivery</button>
                <div id="cod-errors" role="alert" class="text-danger" aria-live="polite"></div>
-               <?php if ($stripePaymentsEnabled): ?>
                <script>
                   $('#place-cod-order').on('click', function () {
                      var button = $(this);
@@ -691,6 +684,7 @@ $stripePaymentsEnabled = ENVIRONMENT === 'production'
 </section>
 <!-- Main Container End -->
 
+<?php if ($stripePaymentsEnabled): ?>
 <script>
    var stripe = Stripe('<?php echo esc((string) env('stripe.publishableKey', '')); ?>');
    var elements = stripe.elements(); 
@@ -728,12 +722,20 @@ $stripePaymentsEnabled = ENVIRONMENT === 'production'
                },
          success: function(result) {
             if (result.success == 'ok') {
-               var response = fetch('<?php echo base_url(); ?>stripePost', {
+               fetch('<?php echo base_url(); ?>stripePost', {
                   method: 'POST',
                   headers: {'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content}
                }).then(function(response) {
-                  return response.json();
+                  return response.json().then(function(responseJson) {
+                     if (!response.ok) {
+                        throw new Error(responseJson.error || 'Unable to start card payment.');
+                     }
+                     return responseJson;
+                  });
                }).then(function(responseJson) {
+                  if (!responseJson.client_secret) {
+                     throw new Error('The payment provider did not return a payment token.');
+                  }
                   var clientSecret = responseJson.client_secret;
                   stripe.confirmCardPayment(clientSecret, {
                      payment_method: {
@@ -763,18 +765,38 @@ $stripePaymentsEnabled = ENVIRONMENT === 'production'
                              data:{payType:'stripe_gateway', paymentIntentId:result.paymentIntent.id},
                              cache: false,
                              dataType: 'json',
-                             success: function(html){
-                              if (html.status==true) {                                 
+                             success: function(confirmation){
+                              if (confirmation.status === true) {
                                  window.location.href = "<?php echo base_url(); ?>order-success";
+                                 return;
                               }
+                              $('#card-errors').text(confirmation.error || 'Unable to confirm card payment.');
+                             },
+                             error: function(xhr) {
+                              var message = xhr.responseJSON && xhr.responseJSON.error
+                                 ? xhr.responseJSON.error
+                                 : 'Unable to confirm card payment.';
+                              $('#card-errors').text(message);
                              }
                            });
                            $('#card-errors').text('Payment Completed');
+                        } else {
+                           $('#card-errors').text('Card payment was not completed.');
                         }
                      }
                   });
+               }).catch(function(error) {
+                  $('#card-errors').text(error.message || 'Unable to start card payment.');
                });
+            } else {
+               $('#card-errors').text(result.error || 'Unable to start card payment. Please try again.');
             }
+         },
+         error: function(xhr) {
+            var message = xhr.responseJSON && xhr.responseJSON.error
+               ? xhr.responseJSON.error
+               : 'Unable to start card payment. Please try again.';
+            $('#card-errors').text(message);
          }
       });
    });

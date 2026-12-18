@@ -52,15 +52,15 @@ class CroneMailSent extends BaseController
             $message = $renderer->render('mailscripts/cart_missing', [
                 'cart_id'         => $cart->cart_id,
                 'name'            => (string) $cart->user_name,
-                'from'            => 'sales@grabgreatdeals.com.au',
-                'admin_full_name' => 'sales@grabgreatdeals.com.au',
+                'from'            => 'sales@grabgreatdeals.com',
+                'admin_full_name' => 'sales@grabgreatdeals.com',
                 'to'              => $emailAddress,
                 'encrypt_cart_id' => $cartToken,
                 'encrypt_user_id' => $userToken,
                 'subject'         => 'Cart Missing',
             ]);
             $email = service('email');
-            $email->setFrom('sales@grabgreatdeals.com.au', 'sales@grabgreatdeals.com.au');
+            $email->setFrom('sales@grabgreatdeals.com', 'sales@grabgreatdeals.com');
             $email->setTo($emailAddress);
             $email->setSubject('Cart Missing');
             $email->setMessage($message);

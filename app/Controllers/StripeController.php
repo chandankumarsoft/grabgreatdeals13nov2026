@@ -77,7 +77,8 @@ class StripeController extends BaseController
             'amount'                      => $amount,
             'currency'                    => $currency,
             'description'                 => (string) ($firstItem['name'] ?? 'Store order'),
-            'payment_method_types[]'      => 'card',
+            'automatic_payment_methods[enabled]' => 'true',
+            'automatic_payment_methods[allow_redirects]' => 'never',
             'metadata[order_id]'          => (string) $orderId,
             'shipping[name]'              => (string) $session->get('stripe_shipping_name'),
             'shipping[address][line1]'    => (string) $session->get('shipping_address1'),
@@ -90,14 +91,14 @@ class StripeController extends BaseController
         try {
             $intent = (new StripePaymentGateway())->createPaymentIntent(
                 $parameters,
-                'ggd-order-' . $orderId . '-stripe',
+                'ggd-order-' . $orderId . '-stripe-v2',
             );
         } catch (RuntimeException $exception) {
             log_message('error', 'Stripe payment intent could not be created: {message}', [
                 'message' => $exception->getMessage(),
             ]);
 
-            $status = env('stripe.secretKey', '') === '' ? 503 : 502;
+            $status = StripePaymentGateway::isConfigured() ? 502 : 503;
 
             return $this->response->setStatusCode($status)->setJSON([
                 'error' => $status === 503

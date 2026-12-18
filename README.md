@@ -69,9 +69,11 @@ jobs.cronToken = SET_A_DIFFERENT_RANDOM_SECRET
 
 Set all database and SMTP fields before deployment. Keep both `.env` and
 `.env.production` outside the public web root, and never commit either file.
-The site is configured for Cash on Delivery:
-Stripe is hidden unless valid live `pk_live_` and `sk_live_` keys are configured.
-Do not use Stripe test keys in production.
+The site is configured for Cash on Delivery by default. Local/development
+checkout enables card payments only when matching Stripe test keys (`pk_test_`
+and `sk_test_`) are configured in the ignored `.env` file. Production hides
+Stripe unless matching live `pk_live_` and `sk_live_` keys are configured. Do
+not use Stripe test keys in production.
 
 In cPanel, point the domain's document root to the project's `public` directory.
 Keep `app`, `writable`, `vendor`, and `.env` outside the document root. If the
@@ -83,9 +85,9 @@ or upload a locally built `vendor` directory. Use PHP 8.2+ with `intl`,
 
 Create a dedicated cPanel database and database user with only the permissions
 the application needs. Take and verify a database backup before importing or
-migrating data. Upload the complete `public/uploads` and `public/assets`
-directories; product and blog content includes inline image references and
-depends on these files. Make `writable` and its required subdirectories writable
+migrating data. Upload the complete `public/uploads`, `public/video`, and
+`public/assets` directories; product and blog content includes inline image
+references and depends on these files. Make `writable` and its required subdirectories writable
 by PHP without making them publicly accessible. Install the GeoLite database as
 described below. Confirm AutoSSL/HTTPS is active before enabling production
 traffic.
@@ -102,7 +104,7 @@ Set `legacy.recoverySigningKey` in `.env` to a randomly generated secret with at
 
 ### Checkout database engine migration
 
-The checkout relies on transactions across order, payment, address, order-detail, and product-stock writes. Before deploying, take and verify a database backup, then run `php spark migrate` against the intended MySQL/MariaDB database. Migration `2026-11-07-000001` converts `tbl_order`, `tbl_order_details`, `tbl_payment`, `tbl_billing`, `tbl_shipping`, and `tbl_product` to InnoDB. Migration `2026-11-07-000002` expands `tbl_customer.cus_password` to 255 characters for future password hash compatibility. Run migrations during a maintenance window: MySQL may lock or rebuild tables, and schema changes are not part of the checkout transaction. Do not re-import the phpMyAdmin SQL export to apply these changes.
+The checkout relies on transactions across order, payment, address, order-detail, and product-stock writes. Before deploying, take and verify a database backup, then run `php spark migrate` against the intended MySQL/MariaDB database. Migration `2026-11-07-000001` converts `tbl_order`, `tbl_order_details`, `tbl_payment`, `tbl_billing`, `tbl_shipping`, and `tbl_product` to InnoDB. Migration `2026-11-07-000002` expands `tbl_customer.cus_password` to 255 characters for future password hash compatibility. Migration `2026-12-17-000001` creates `tbl_product_reels` for multiple product reels, with uploaded MP4/WebM files stored in `public/video/reels`. Reels appear in the associated product's details tab. Run migrations during a maintenance window: MySQL may lock or rebuild tables, and schema changes are not part of the checkout transaction. Do not re-import the phpMyAdmin SQL export to apply these changes.
 
 For a new live database, export the already-migrated local database from phpMyAdmin as SQL with both structure and data, then import it into the intended empty live database. The SQL export does not deploy application code or `.env`; deploy the updated application separately and configure its live database credentials and unique secrets. Never import over an existing live database without a verified backup and an explicit data-replacement plan. Treat SQL exports as sensitive because they may contain customer data.
 

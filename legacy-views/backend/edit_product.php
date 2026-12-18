@@ -5,6 +5,7 @@
       <!-- page header -->
       <div class="col-lg-12">
          <h1 class="page-header">Product Edit</h1>
+         <a class="btn btn-info" href="<?php echo esc(base_url('admin/product-reels/' . (int) $all_product->pro_id)); ?>">Manage Reels</a>
       </div>
       <!--end page header -->
    </div>

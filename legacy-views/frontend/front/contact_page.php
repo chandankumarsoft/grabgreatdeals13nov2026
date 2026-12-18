@@ -1,4 +1,4 @@
-﻿<section class="main-container col1-layout">
+<section class="main-container col1-layout">
    <div class="main container">
       <div class="row">
          <section class="col-main col-sm-12">
@@ -25,7 +25,7 @@
                         <!--<li><i class="fa fa-map-marker"></i>FMT INFOTECH PTY LTD<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Level 1, 8 Beulah Road, Norwood SA 5067, <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;AUSTRALIA</li>-->
                         <!--<br>-->
                <li><i class="fa fa-phone"></i><span><a href="tel:+61488847228">+61 488 847 228</a> / <a href="tel:+13343453326">+1 334 345 3326</a></span></li>
-                        <li><i class="fa fa-envelope"></i><span><a href="mailto:support@grabgreatdeals.com.au">support@grabgreatdeals.com.au</a></span></li>
+                        <li><i class="fa fa-envelope"></i><span><a href="mailto:support@grabgreatdeals.com">support@grabgreatdeals.com</a></span></li>
                      </ul>
                   </div>
                   <div class="col-sm-6">

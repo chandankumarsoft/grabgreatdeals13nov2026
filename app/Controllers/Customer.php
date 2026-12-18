@@ -58,13 +58,13 @@ class Customer extends BaseController
             $message = $renderer->render('mailscripts/account_credentials', [
                 'email'           => $emailAddress,
                 'reset_url'       => base_url('reset-account-password-mail?reset=' . rawurlencode($resetToken)),
-                'from'            => 'sales@grabgreatdeals.com.au',
+                'from'            => 'sales@grabgreatdeals.com',
                 'admin_full_name' => 'grabgreatdeals.com',
                 'to'              => $emailAddress,
                 'subject'         => 'Account Credentials',
             ]);
             $email = service('email');
-            $email->setFrom('sales@grabgreatdeals.com.au', 'grabgreatdeals.com');
+            $email->setFrom('sales@grabgreatdeals.com', 'grabgreatdeals.com');
             $email->setTo($emailAddress);
             $email->setSubject('Account Credentials');
             $email->setMessage($message);
