@@ -89,8 +89,10 @@
 # STRIPE
 #--------------------------------------------------------------------
 
-# stripe.publishableKey =
-# stripe.secretKey =
+# Local/development checkout requires a matching Stripe test-key pair.
+# Production checkout requires a matching Stripe live-key pair.
+stripe.publishableKey =
+stripe.secretKey =
 
 #--------------------------------------------------------------------
 # PAYPAL

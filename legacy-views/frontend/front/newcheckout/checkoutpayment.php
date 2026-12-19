@@ -385,60 +385,8 @@ $stripePaymentsEnabled = \App\Libraries\StripePaymentGateway::isConfigured();
             </form>
             </div>
             <?php else: ?>
-            <p>Card payments are currently unavailable. Please use Cash on Delivery.</p>
+            <p>Card payments are currently unavailable. Please try again later.</p>
             <?php endif; ?>
-
-            <div>
-               <hr>
-               <h4>Cash on Delivery</h4>
-               <p>Pay in cash when your order is delivered.</p>
-               <button type="button" id="place-cod-order" class="stripebutton btn btn-lg" style="outline:none;color:#ffffff;">Place Order - Cash on Delivery</button>
-               <div id="cod-errors" role="alert" class="text-danger" aria-live="polite"></div>
-               <script>
-                  $('#place-cod-order').on('click', function () {
-                     var button = $(this);
-                     button.prop('disabled', true);
-                     $('#cod-errors').text('');
-
-                     $.ajax({
-                        url: '<?php echo base_url(); ?>order-place',
-                        type: 'POST',
-                        dataType: 'json',
-                        data: {
-                           hidden_dublicacy: '<?php echo time().mt_rand(1000,9999); ?>',
-                           payment_gateway_name: 'cod'
-                        }
-                     }).done(function (result) {
-                        if (result.success !== 'ok') {
-                           $('#cod-errors').text(result.error || 'Unable to place your order.');
-                           button.prop('disabled', false);
-                           return;
-                        }
-
-                        $.ajax({
-                           url: '<?php echo base_url(); ?>order-completed-success',
-                           type: 'POST',
-                           dataType: 'json',
-                           data: {payType: 'cod'}
-                        }).done(function (confirmation) {
-                           if (confirmation.status === true) {
-                              window.location.href = '<?php echo base_url(); ?>order-success';
-                              return;
-                           }
-
-                           $('#cod-errors').text(confirmation.error || 'Unable to confirm your order.');
-                           button.prop('disabled', false);
-                        }).fail(function (xhr) {
-                           $('#cod-errors').text(xhr.responseJSON && xhr.responseJSON.error ? xhr.responseJSON.error : 'Unable to confirm your order.');
-                           button.prop('disabled', false);
-                        });
-                     }).fail(function (xhr) {
-                        $('#cod-errors').text(xhr.responseJSON && xhr.responseJSON.error ? xhr.responseJSON.error : 'Unable to place your order.');
-                        button.prop('disabled', false);
-                     });
-                  });
-               </script>
-            </div>
          </div>
 
          <div class="col-main col-sm-6 col-xs-12 hidden-xs">

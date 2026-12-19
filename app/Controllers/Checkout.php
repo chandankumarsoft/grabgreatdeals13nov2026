@@ -41,16 +41,21 @@ class Checkout extends BaseController
             $items === []
             || $customerEmail === ''
             || $requestToken === ''
-            || ! in_array($paymentType, ['cod', 'stripe_gateway'], true)
         ) {
             return $this->response->setStatusCode(400)->setJSON([
                 'error' => 'Checkout details are incomplete.',
             ]);
         }
 
-        if ($paymentType === 'stripe_gateway' && ! StripePaymentGateway::isConfigured()) {
+        if ($paymentType !== 'stripe_gateway') {
+            return $this->response->setStatusCode(400)->setJSON([
+                'error' => 'Only card payments are accepted.',
+            ]);
+        }
+
+        if (! StripePaymentGateway::isConfigured()) {
             return $this->response->setStatusCode(503)->setJSON([
-                'error' => 'Card payments are not configured. Please choose another payment method.',
+                'error' => 'Card payments are currently unavailable. Please try again later.',
             ]);
         }
 
@@ -316,32 +321,7 @@ class Checkout extends BaseController
 
         $paymentType = (string) $this->request->getPost('payType');
         $sendConfirmation = false;
-        if ($paymentType === 'cod') {
-            $confirmationMessage = 'Cash on delivery order confirmed';
-            if (
-                (string) $payment->payment_type !== 'cod'
-                || (int) $payment->payment_status !== 1
-                || ! in_array((string) $payment->payment_message, ['default message', $confirmationMessage], true)
-            ) {
-                return $this->response->setStatusCode(400)->setJSON([
-                    'status' => false,
-                    'error'  => 'Cash on delivery confirmation is invalid.',
-                ]);
-            }
-
-            if ((string) $payment->payment_message === 'default message') {
-                $updated = $database->table('tbl_payment')
-                    ->where('order_id', $orderId)
-                    ->where('payment_type', 'cod')
-                    ->where('payment_status', 1)
-                    ->where('payment_message', 'default message')
-                    ->update(['payment_message' => $confirmationMessage]);
-                if (! $updated) {
-                    throw new RuntimeException('Unable to confirm cash on delivery order.');
-                }
-                $sendConfirmation = $database->affectedRows() > 0;
-            }
-        } elseif ((string) $payment->payment_type === 'stripe_gateway' && $paymentType === 'stripe_gateway') {
+        if ((string) $payment->payment_type === 'stripe_gateway' && $paymentType === 'stripe_gateway') {
             $alreadyComplete = (int) $payment->payment_status === 2;
             $intentId = (string) $this->request->getPost('paymentIntentId');
             $expectedIntentId = (string) $session->get('stripe_payment_intent_id');

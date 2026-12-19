@@ -72,8 +72,8 @@
 </script>
       <!-- Mobile specific metas  , -->
       <meta name="viewport" content="width=device-width, initial-scale=1">
-      <!-- Favicon  -->
-      <link rel="shortcut icon" type="image/x-icon" href="favicon.ico">
+      <!-- Favicon -->
+      <link rel="icon" type="image/png" href="<?php echo base_url();?>assets/front/images/logo/sssssssss.png">
       <!-- Google Fonts -->
       <link href='https://fonts.googleapis.com/css?family=PT+Sans:400,700italic,700,400italic' rel='stylesheet' type='text/css'>
       <link href='https://fonts.googleapis.com/css?family=Roboto+Condensed:300,300i,400,400i,700,700i' rel='stylesheet' type='text/css'>
@@ -99,7 +99,6 @@
       <!-- style CSS -->
       <link rel="stylesheet" type="text/css" href="<?php echo base_url();?>assets/front/css/style.css" media="all">
       <link rel="stylesheet" type="text/css" href="<?php echo base_url(); ?>assets/front/css/blog.css" media="all">
-      <link rel="icon" href="<?php echo base_url();?>assets/front/images/logo/sssssssss.png" type="image/gif">
       <!-- quick_view_popup CSS -->
       <link rel="stylesheet" href="<?php echo base_url(); ?>assets/front/css/quick_view_popup.css" type="text/css">
       <script src="<?php echo base_url();?>assets/front/js/jquery.min.js"></script>

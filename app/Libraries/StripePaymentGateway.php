@@ -19,10 +19,17 @@ final class StripePaymentGateway
     public static function hasMatchingKeys(string $publishableKey, string $secretKey, string $environment): bool
     {
         $publishablePrefix = $environment === 'production' ? 'pk_live_' : 'pk_test_';
-        $secretPrefix = $environment === 'production' ? 'sk_live_' : 'sk_test_';
+        $secretPrefixes = $environment === 'production'
+            ? ['sk_live_', 'rk_live_']
+            : ['sk_test_', 'rk_test_'];
+        $publishableKey = trim($publishableKey);
+        $secretKey = trim($secretKey);
 
-        return str_starts_with(trim($publishableKey), $publishablePrefix)
-            && str_starts_with(trim($secretKey), $secretPrefix);
+        return str_starts_with($publishableKey, $publishablePrefix)
+            && (
+                str_starts_with($secretKey, $secretPrefixes[0])
+                || str_starts_with($secretKey, $secretPrefixes[1])
+            );
     }
 
     /**

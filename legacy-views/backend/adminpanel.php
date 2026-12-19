@@ -8,6 +8,7 @@ if(isset($other_content) && $other_content!=NULl){?>
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width, initial-scale=1.0">
       <title>Grab Great Deals</title>
+      <link rel="icon" type="image/png" href="<?php echo base_url()?>assets/front/images/logo/sssssssss.png?v=20261218">
       <!-- Core CSS - Include with every page -->
       <script src="<?php echo base_url()?>assets/back/plugins/jquery-1.10.2.js"></script>
       <link href="<?php echo base_url()?>assets/back/plugins/bootstrap/bootstrap.css" rel="stylesheet" />

@@ -69,11 +69,12 @@ jobs.cronToken = SET_A_DIFFERENT_RANDOM_SECRET
 
 Set all database and SMTP fields before deployment. Keep both `.env` and
 `.env.production` outside the public web root, and never commit either file.
-The site is configured for Cash on Delivery by default. Local/development
-checkout enables card payments only when matching Stripe test keys (`pk_test_`
-and `sk_test_`) are configured in the ignored `.env` file. Production hides
-Stripe unless matching live `pk_live_` and `sk_live_` keys are configured. Do
-not use Stripe test keys in production.
+Checkout accepts Stripe card payments only. Local/development checkout enables
+card payments only when a `pk_test_` publishable key and matching `sk_test_` or
+`rk_test_` secret key are configured in the ignored `.env` file. Production
+enables Stripe only when a `pk_live_` publishable key and matching `sk_live_`
+or `rk_live_` secret key are configured. Restricted keys need PaymentIntents
+read and write permissions. Do not use Stripe test keys in production.
 
 In cPanel, point the domain's document root to the project's `public` directory.
 Keep `app`, `writable`, `vendor`, and `.env` outside the document root. If the

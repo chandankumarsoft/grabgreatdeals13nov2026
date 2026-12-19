@@ -4,6 +4,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width, initial-scale=1.0">
       <title>Grab Great Deals Admin Panel</title>
+      <link rel="icon" type="image/png" href="<?php echo base_url()?>assets/front/images/logo/sssssssss.png?v=20261218">
       <!-- Core CSS - Include with every page -->
       <link href="<?php echo base_url()?>assets/back/plugins/bootstrap/bootstrap.css" rel="stylesheet" />
       <link href="<?php echo base_url()?>assets/back/font-awesome/css/font-awesome.css" rel="stylesheet" />
