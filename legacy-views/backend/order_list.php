@@ -156,7 +156,6 @@
                                     </td>
                                    <td>
                                         <a class="btn btn-info" href="<?php echo base_url()?>admin/view-order/<?php echo esc($value->order_id)?>">view details</a>
-                                       <!--  <a onclick="alert('Are Your Sure to Delete')" class="btn btn-danger" href="<?php// echo base_url()?>admin/delete-order/<?php //echo $value->order_id?>">Delete</a> -->
                                     </td> 
                                     
                                 </tr>
