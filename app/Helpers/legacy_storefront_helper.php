@@ -13,12 +13,19 @@ if (! function_exists('legacy_localize_content_urls')) {
     function legacy_localize_content_urls(?string $content): string
     {
         $baseUrl = rtrim(base_url(), '/') . '/';
-
-        return preg_replace(
-            '~https?://(?:localhost|127\.0\.0\.1)(?::\d+)?/ggd-ci4/~i',
+        $content = $content ?? '';
+        $content = preg_replace(
+            '~https?://(?:localhost|127\.0\.0\.1)(?::\d+)?/(?:ggd-ci4/)?~i',
             $baseUrl,
-            $content ?? '',
-        ) ?? ($content ?? '');
+            $content,
+        ) ?? $content;
+        $content = preg_replace(
+            '~https?://(?:www\.)?grabgreatdeals\.com/(uploads|assets)/~i',
+            $baseUrl . '$1/',
+            $content,
+        ) ?? $content;
+
+        return $content;
     }
 }
 

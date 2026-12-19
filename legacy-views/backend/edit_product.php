@@ -612,12 +612,12 @@ $(document).on("click",".tbl_category_class_check input[type='checkbox']", funct
                      <div class="form-group">
                         <label>Add Product Description</label>
                         <textarea  id="ck1" class="form-control" rows="3" name="pro_desc">
-                        <?php echo $all_product->pro_desc; ?>
+                        <?php echo legacy_localize_content_urls($all_product->pro_desc); ?>
                         </textarea>
                         <script>
                            CKEDITOR.replace( 'ck1', {
                             height: 300,
-                            filebrowserUploadUrl: "upload.php"
+                            filebrowserUploadUrl: "<?php echo base_url('admin/ckeditor-upload'); ?>"
                            });
                        </script>
                      </div>

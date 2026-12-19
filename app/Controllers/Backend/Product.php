@@ -71,6 +71,71 @@ class Product extends AdminBaseController
         return $this->saveProduct($productId);
     }
 
+    public function ckeditor_upload(): ResponseInterface
+    {
+        $file = $this->request->getFile('upload');
+        if ($file === null || $file->getError() === UPLOAD_ERR_NO_FILE) {
+            return $this->ckeditorUploadError('Select an image to upload.');
+        }
+
+        try {
+            $this->validateProductImage($file);
+            $filename = WebpImage::filename($file, $file->getRandomName());
+            WebpImage::store($file, FCPATH . 'uploads' . DIRECTORY_SEPARATOR . 'description', $filename);
+            $url = base_url('uploads/description/' . $filename);
+
+            return $this->ckeditorUploadResponse($url);
+        } catch (Throwable $exception) {
+            log_message('warning', 'CKEditor image upload failed: {message}', ['message' => $exception->getMessage()]);
+
+            return $this->ckeditorUploadError('Upload a JPG, PNG, GIF, or WEBP image up to 20 MB.');
+        }
+    }
+
+    private function ckeditorUploadResponse(string $url): ResponseInterface
+    {
+        $functionNumber = (int) $this->request->getGet('CKEditorFuncNum');
+        $script = '<script>'
+            . 'window.parent.CKEDITOR.tools.callFunction('
+            . $functionNumber
+            . ','
+            . json_encode($url, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT)
+            . ');'
+            . '</script>';
+
+        return $this->response
+            ->setHeader('X-Frame-Options', 'SAMEORIGIN')
+            ->setContentType('text/html')
+            ->setBody($script);
+    }
+
+    private function ckeditorUploadError(string $message): ResponseInterface
+    {
+        $functionNumber = (int) $this->request->getGet('CKEditorFuncNum');
+        if ($functionNumber > 0) {
+            $script = '<script>'
+                . 'window.parent.CKEDITOR.tools.callFunction('
+                . $functionNumber
+                . ',\'\','
+                . json_encode($message, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT)
+                . ');'
+                . '</script>';
+
+            return $this->response
+                ->setStatusCode(400)
+                ->setHeader('X-Frame-Options', 'SAMEORIGIN')
+                ->setContentType('text/html')
+                ->setBody($script);
+        }
+
+        return $this->response
+            ->setStatusCode(400)
+            ->setJSON([
+                'uploaded' => 0,
+                'error' => ['message' => $message],
+            ]);
+    }
+
     private function saveProduct(?int $productId = null): ResponseInterface|string
     {
         $model = new BackendProductModel();

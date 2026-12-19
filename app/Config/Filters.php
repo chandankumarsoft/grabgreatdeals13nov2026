@@ -80,6 +80,7 @@ class Filters extends BaseFilters
                     'credentials-sent',
                     'currency-exchange-rate-added',
                     'send-email-to-return-cart',
+                    'admin/ckeditor-upload',
                 ],
             ],
             // 'invalidchars',

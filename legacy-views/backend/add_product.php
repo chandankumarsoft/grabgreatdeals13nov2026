@@ -366,7 +366,7 @@ $(document).on("click",".multiple_select_checkbox input[type='checkbox']", funct
                         <script>
                            CKEDITOR.replace( 'ck1', {
                             height: 300,
-                            filebrowserUploadUrl: "upload.php"
+                            filebrowserUploadUrl: "<?php echo base_url('admin/ckeditor-upload'); ?>"
                            });
                        </script>
                      </div>

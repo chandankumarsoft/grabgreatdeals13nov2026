@@ -137,6 +137,7 @@ $routes->group('admin', ['filter' => 'adminAuth'], static function ($routes): vo
     $routes->post('save-product', 'Backend\Product::insert_product');
     $routes->get('edit-product', 'Backend\Product::edit_product');
     $routes->post('update-product', 'Backend\Product::update_product');
+    $routes->post('ckeditor-upload', 'Backend\Product::ckeditor_upload');
     $routes->post('delete-product/(:segment)', 'Backend\Product::delete_product/$1');
     $routes->post('delete-multi-product', 'Backend\Product::delete_multi_product');
     $routes->get('add-product-to-upsell', 'Backend\Product::add_product_to_upsell');
