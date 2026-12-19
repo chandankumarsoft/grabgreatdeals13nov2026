@@ -84,7 +84,7 @@
                               <?php
                                  //$tax = ($cart_total*2)/100;
                               ?>
-                              <!-- <li>Eco Tax 2% <span>$<?php// echo $tax?></span></li> -->
+                              <!-- <li>Eco Tax 2% <span>$<?php // echo $tax?></span></li> -->
                               <!-- Shipping Cost Dependend Quantity, price, buyer distance etc -->
                               <?php
                                  $shiping = "0";

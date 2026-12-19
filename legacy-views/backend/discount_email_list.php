@@ -54,7 +54,7 @@
                                     <td><?php echo esc($value->free_discount_email);?></td>
                                     <td><?php echo esc($value->created_at);?></td>
                                    <td> 
-<!-- 			                            <a href="<?php // echo base_url();?>admin/view-contact/<?php// echo $value->id;?>" class="btn btn-primary" data-toggle="modal" data-target="#myid">
+<!-- 			                            <a href="<?php // echo base_url();?>admin/view-contact/<?php // echo $value->id;?>" class="btn btn-primary" data-toggle="modal" data-target="#myid">
 			                                view
 			                            </a> -->
 			                            <div class="modal fade" id="myid" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">

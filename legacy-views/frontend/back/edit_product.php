@@ -500,7 +500,7 @@ $(document).on("click",".tbl_category_class_check input[type='checkbox']", funct
 
       <input type="file" name="product_color_name_image[]" class="form-control" style="width:100%;">
       <div class="img-wrap">
-      <!-- <span class="close removeclassname<?php// echo $nocheck; ?>">&times;</span>                     -->
+      <!-- <span class="close removeclassname<?php // echo $nocheck; ?>">&times;</span>                     -->
       <img src="<?php echo base_url().'uploads/'.$product_attr_color_all_fetched_value->attr_relation_color_image; ?>" alt="" style="height: 50px;width: 50px;">
       <input type="hidden" name="product_color_name_image_hidden[]" value="<?php echo $product_attr_color_all_fetched_value->attr_relation_color_image; ?>">
       </div>

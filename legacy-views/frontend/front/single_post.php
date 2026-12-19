@@ -1,4 +1,4 @@
-﻿ <!-- Main Container -->
+ <!-- Main Container -->
  <script>
    $(document).ready(function () {
       $('#comment_form').on('submit', function (event) {
@@ -381,7 +381,7 @@
                      </div>
                     <!--  <div class="col-sm-12">
             <?php //echo form_label('Subject', 'subject'); ?>
-            <?php// echo form_input(['type' => 'text','id'=>'subject','name'=>'subject','value'=>'','class'=>'form-control']); ?>
+            <?php // echo form_input(['type' => 'text','id'=>'subject','name'=>'subject','value'=>'','class'=>'form-control']); ?>
             <span id="subject_error" style="color: red;"></span>
                      </div> -->
             <div class="col-sm-12">
